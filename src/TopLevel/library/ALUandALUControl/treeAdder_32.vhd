@@ -10,29 +10,30 @@ use IEEE.std_logic_1164.all;
 --log_2(32) is 5 so this will require 5 layers + initial computation of Generate and Propogate
 
 entity treeAdder_32 is
-    port(--port matches current implimentation of adder to allow for easy insertion into current processor design
-        iA : in std_logic_vector(31 downto 0);
-        iB : in std_logic_vector(31 downto 0);
+    generic(N : integer := 32); -- just to make compatibility
+    port(--port match to previous adder DO NOT SET OTHER THAN 32 IT WILL NOT WORK
+        iA : in std_logic_vector(N-1 downto 0);
+        iB : in std_logic_vector(N-1 downto 0);
         iC : in std_logic;
         oC : out std_logic;
-        oZ : out std_logic_vector(31 downto 0);
+        oZ : out std_logic_vector(N-1 downto 0);
         oOvf : out std_logic);
 end treeAdder_32;
 
 architecture dataflow of treeAdder_32 is
     
-    signal G0: std_logic_vector(31 downto 0);
-    signal P0: std_logic_vector(31 downto 0);
-    signal G1: std_logic_vector(31 downto 0);
-    signal P1: std_logic_vector(31 downto 0);
-    signal G2: std_logic_vector(31 downto 0);
-    signal P2: std_logic_vector(31 downto 0);
-    signal G3: std_logic_vector(31 downto 0);
-    signal P3: std_logic_vector(31 downto 0);
-    signal G4: std_logic_vector(31 downto 0);
-    signal P4: std_logic_vector(31 downto 0);
-    signal G5: std_logic_vector(31 downto 0);
-    signal P5: std_logic_vector(31 downto 0);
+    signal G0: std_logic_vector(N-1 downto 0);
+    signal P0: std_logic_vector(N-1 downto 0);
+    signal G1: std_logic_vector(N-1 downto 0);
+    signal P1: std_logic_vector(N-1 downto 0);
+    signal G2: std_logic_vector(N-1 downto 0);
+    signal P2: std_logic_vector(N-1 downto 0);
+    signal G3: std_logic_vector(N-1 downto 0);
+    signal P3: std_logic_vector(N-1 downto 0);
+    signal G4: std_logic_vector(N-1 downto 0);
+    signal P4: std_logic_vector(N-1 downto 0);
+    signal G5: std_logic_vector(N-1 downto 0);
+    signal P5: std_logic_vector(N-1 downto 0);
 
     signal cOutTemp: std_logic;
 
@@ -61,10 +62,10 @@ architecture dataflow of treeAdder_32 is
 
     --pre process for Cin for P&G0 
 
-    G0(0) <= (iA and iC) or (iB and iC) or (iA and iB);
-    P0 <= iA xor iB;
+    G0(0) <= (iA(0) and iC) or (iB(0) and iC) or (iA(0) and iB(0));
+    P0(0) <= iA(0) xor iB(0);
 
-    N_Layer0: for i in 1 to 31 generate
+    N_Layer0: for i in 1 to N-1 generate
         G_Layer0: firstLayer port map(
             iA => iA(i),
             iB => iB(i),
@@ -79,7 +80,7 @@ architecture dataflow of treeAdder_32 is
     G1(0) <= G0(0);
     P1(0) <= P0(0);
 
-    N_Layer1: for i in 1 to 31 generate
+    N_Layer1: for i in 1 to N-1 generate
         G_Layer1: GP_2 port map(
             iP0 => P0(i-1),
             iP1 => P0(i),
@@ -96,7 +97,7 @@ architecture dataflow of treeAdder_32 is
     G2(1 downto 0) <= G1(1 downto 0);
     P2(1 downto 0) <= P1(1 downto 0);
 
-    N_Layer2: for i in 2 to 31 generate
+    N_Layer2: for i in 2 to N-1 generate
         G_Layer2: GP_2 port map(
             iP0 => P1(i-2),
             iP1 => P1(i),
@@ -113,7 +114,7 @@ architecture dataflow of treeAdder_32 is
     G3(3 downto 0) <= G2(3 downto 0);
     P3(3 downto 0) <= P2(3 downto 0);
 
-    N_Layer3: for i in 4 to 31 generate
+    N_Layer3: for i in 4 to N-1 generate
         G_Layer3: GP_2 port map(
             iP0 => P2(i-4),
             iP1 => P2(i),
@@ -130,7 +131,7 @@ architecture dataflow of treeAdder_32 is
     G4(7 downto 0) <= G3(7 downto 0);
     P4(7 downto 0) <= P3(7 downto 0);
 
-    N_Layer4: for i in 8 to 31 generate
+    N_Layer4: for i in 8 to N-1 generate
         G_Layer4: GP_2 port map(
             iP0 => P3(i-8),
             iP1 => P3(i),
@@ -147,7 +148,7 @@ architecture dataflow of treeAdder_32 is
     G5(15 downto 0) <= G4(15 downto 0);
     P5(15 downto 0) <= P4(15 downto 0);
 
-    N_Layer5: for i in 16 to 31 generate
+    N_Layer5: for i in 16 to N-1 generate
         G_Layer5: GP_2 port map(
             iP0 => P4(i-16),
             iP1 => P4(i),
@@ -159,15 +160,12 @@ architecture dataflow of treeAdder_32 is
     
     --sum layer
 
-    --use initial inputs and computed generate bits to build final sum
+    --use initial propogates and final generates to build sum + output bits
 
-    oZ <= (iA xor iB) xor G5;
-
-    --extra computations after the rest of the adder has been computed
-
-    cOutTemp <= (iA(31) and iB(31)) or (iA(31) and G5(31)) or (iB(31) and G5(31));
-    oC <= cOutTemp;
-    oOvf <= cOutTemp xor G5(31);
+    oZ(0) <= P0(0) xor iC;
+    oZ(31 downto 1) <= P0(31 downto 1) xor G5(30 downto 0);
+    oC <= G5(31);
+    oOvf<= G5(31) xor G5(30); 
 
 
     end dataflow;

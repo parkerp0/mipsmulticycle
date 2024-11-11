@@ -15,7 +15,7 @@ entity adderSub_N is
 end adderSub_N;
 
 architecture structural of adderSub_N is
-    component adder_N is
+    component treeAdder_32 is
         generic(N : integer := 32);
         port(
         iA : in std_logic_vector(N-1 downto 0);
@@ -50,7 +50,7 @@ begin
         i_D1 => invertPipe,
         o_O => muxPipe);
 
-    DUT2: adder_N
+    DUT2: treeAdder_32
     generic map(N => N)
     port map(
         iA => iA,

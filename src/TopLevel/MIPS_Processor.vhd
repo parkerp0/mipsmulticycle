@@ -68,7 +68,7 @@ architecture structure of MIPS_Processor is
          oD : out std_logic_vector(N-1 downto 0));
     end component;
 
-	component adder_N is
+	component treeAdder_32 is
 		generic(N :integer := 32);
 		port(
 			iA : in std_logic_vector(N-1 downto 0);
@@ -312,7 +312,7 @@ begin
         iRst => iRst,
         oD => s_NextInstAddr);
 
-	incAdder: adder_N generic map(N=>32) --adder that offsets for word align
+	incAdder: treeAdder_32 generic map(N=>32) --adder that offsets for word align
 	port map (
 		iA =>s_NextInstAddr,
 		iB => offset,
@@ -417,7 +417,7 @@ RF : regfile
 
 -- EX FETCH MODULES -----------------------------------------------------------------------------------------------------
 
-branchAdder: adder_N generic map(N=>32) --add the branch addr to the current addr after increament
+branchAdder: treeAdder_32 generic map(N=>32) --add the branch addr to the current addr after increament
     port map(
         iA => s_EX_PCou,
         iB => s_EX_exten(29 downto 0) & "00",
