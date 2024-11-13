@@ -368,7 +368,6 @@ CU : controlUnit
 		s_ID_ConBus(1) <= s_regDst;
 		s_ID_ConBus(3) <= s_branch;
 		s_ID_ConBus(4) <= s_mem2Reg;
-		s_ID_ConBus(5) <= s_RegWr;
 		s_ID_ConBus(6) <= s_lui;
 		s_ID_ConBus(7) <= s_Inv;
 		s_ID_ConBus(8) <= s_jump;

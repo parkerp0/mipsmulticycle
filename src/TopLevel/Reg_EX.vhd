@@ -94,4 +94,6 @@ begin
               o_Q        => o_ControlBusEX (i)); 
   end generate RegGenControlBusEX;
 
+  
+
 end structural;
