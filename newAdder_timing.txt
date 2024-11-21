@@ -1,0 +1,45 @@
+
+#
+# CprE 381 toolflow Timing dump
+#
+
+FMax: 54.77mhz Clk Constraint: 20.00ns Slack: 1.74ns
+
+The path is given below
+
+ ===================================================================
+ From Node    : regfile:RF|register_N:\REGS:16:regs|dffg:\G_NBit_REGISTER:17:REGISTERI|s_Q
+ To Node      : Reg_ID:RID|dffg:\RegGenReadData2ID:81:RegReadData2ID|s_Q
+ Launch Clock : iCLK (INVERTED)
+ Latch Clock  : iCLK
+ Data Arrival Path:
+ Total (ns)  Incr (ns)     Type  Element
+ ==========  ========= ==  ====  ===================================
+     10.000     10.000           launch edge time
+     13.186      3.186  F        clock network delay
+     13.418      0.232     uTco  regfile:RF|register_N:\REGS:16:regs|dffg:\G_NBit_REGISTER:17:REGISTERI|s_Q
+     13.418      0.000 RR  CELL  RF|\REGS:16:regs|\G_NBit_REGISTER:17:REGISTERI|s_Q|q
+     15.132      1.714 RR    IC  RF|mux2|o_O[17]~275|datad
+     15.287      0.155 RR  CELL  RF|mux2|o_O[17]~275|combout
+     16.260      0.973 RR    IC  RF|mux2|o_O[17]~278|datab
+     16.694      0.434 RF  CELL  RF|mux2|o_O[17]~278|combout
+     18.566      1.872 FF    IC  RF|mux2|o_O[17]~281|datab
+     18.959      0.393 FF  CELL  RF|mux2|o_O[17]~281|combout
+     19.188      0.229 FF    IC  RF|mux2|o_O[17]~292|datad
+     19.338      0.150 FR  CELL  RF|mux2|o_O[17]~292|combout
+     20.860      1.522 RR    IC  RF|mux2|o_O[17]~293|datac
+     21.147      0.287 RR  CELL  RF|mux2|o_O[17]~293|combout
+     21.147      0.000 RR    IC  RID|\RegGenReadData2ID:81:RegReadData2ID|s_Q|d
+     21.234      0.087 RR  CELL  Reg_ID:RID|dffg:\RegGenReadData2ID:81:RegReadData2ID|s_Q
+ Data Required Path:
+ Total (ns)  Incr (ns)     Type  Element
+ ==========  ========= ==  ====  ===================================
+     20.000     20.000           latch edge time
+     22.947      2.947  R        clock network delay
+     22.979      0.032           clock pessimism removed
+     22.959     -0.020           clock uncertainty
+     22.977      0.018     uTsu  Reg_ID:RID|dffg:\RegGenReadData2ID:81:RegReadData2ID|s_Q
+ Data Arrival Time  :    21.234
+ Data Required Time :    22.977
+ Slack              :     1.743
+ ===================================================================
