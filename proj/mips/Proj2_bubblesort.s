@@ -5,7 +5,12 @@ list: .word 93, 84, 70, 64, -91, 74, -38, 57, 13, -82 #array
 .globl main
 
 #bubblesort
-main: la $s1, list #load address of array
+main: lui $at, 4097 #load address of array
+nop
+nop
+nop
+nop
+ori $s1, $at, 0
 li $s0, 9 #elements of array - 1, SET TO SIZE OF ARRAY - 1
 addi $t0, $0, 0 #i = 0
 j Test1 
@@ -23,7 +28,7 @@ nop
 nop
 addi $t3, $t5, 0 #y = temp
 sw $t2, 0($t6) #store the flipped x that was y 
-sw $t3, 0($t7) #store the flipped y that was x
+sw $t3, 0($t7) #store the flipped y that was x 
 j Check
 nop
 nop
@@ -53,4 +58,4 @@ nop
 nop
 bne $t4, $0, Loop1 
 
-halt
+#halt
