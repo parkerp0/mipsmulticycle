@@ -25,7 +25,10 @@ res_idx:
 .text
 	li $sp, 0x10011000
 	li $fp, 0
-	la $ra pump
+	lui $ra, pump[31:16]
+nop
+nop
+	ori $ra,$ra, pump[15:0]
 	j main # jump to the starting location
 pump:
 	halt
@@ -45,7 +48,10 @@ nop
 
 main_loop_body:
         lw      $4,24($fp)
-        la 	$ra, trucks
+	lui $ra, trucks[31:16]
+nop
+nop
+	ori $ra,$ra, trucks[15:0]
 nop
 nop
         j     is_visited
@@ -65,7 +71,10 @@ nop
 nop
 nop
         # addi 	$k0, $k0,1# breakpoint
-        la 	$ra, billowy
+	lui $ra, billowy[31:16]
+nop
+nop
+	ori $ra,$ra, billowy[15:0]
 nop
 nop
         j     	topsort
@@ -123,7 +132,10 @@ nop
         
 interest:
         lw      $4,24($fp)
-        la	$ra, new
+        lui $ra, new[31:16]
+nop
+nop
+	ori $ra,$ra, new[15:0]
         j	is_visited
 	new:
         xori    $2,$2,0x1
@@ -135,7 +147,10 @@ nop
         beq     $2,$0,tasteful
 
         lw      $4,24($fp)
-        la	$ra, partner
+        lui $ra, partner[31:16]
+nop
+nop
+	ori $ra,$ra, partner[15:0]
         j     	topsort
         partner:
 
@@ -144,7 +159,10 @@ tasteful:
 nop
 nop
         move    $4,$2
-        la	$ra, badge
+        lui $ra, badge[31:16]
+nop
+nop
+	ori $ra,$ra, badge[15:0]
         j     next_edge
         badge:
         sw      $2,24($fp)
@@ -157,16 +175,25 @@ nop
         beq	$3,$2,telling # beq, j to simulate bne
         j	interest
         telling:
-	la 	$v0, res_idx
+	lui $v0, res_idx[31:16]
+nop
+nop
+	ori $v0,$v0, res_idx[15:0]
 nop
 nop
 	lw	$v0, 0($v0)
         addiu   $4,$2,-1
-        la 	$3, res_idx
+	lui $3, res_idx[31:16]
+nop
+nop
+	ori $3,$3, res_idx[15:0]
 nop
 nop
         sw 	$4, 0($3)
-        la	$4, res
+	lui $4, res[31:16]
+nop
+nop
+	ori $4,$4, res[15:0]
         #lui     $3,%hi(res_idx)
         #sw      $4,%lo(res_idx)($3)
         #lui     $4,%hi(res)
@@ -184,7 +211,10 @@ nop
        	xor	$at, $ra, $2 # does nothing 
         nor	$at, $ra, $2 # does nothing 
         
-        la	$2, res
+	lui $2, res[31:16]
+nop
+nop
+	ori $2,$2, res[15:0]
 nop
 nop
         andi	$at, $2, 0xffff # -1 will sign extend (according to assembler), but 0xffff won't
@@ -217,7 +247,10 @@ nop
 nop
         sw      $4,48($fp)
         lw      $4,48($fp)
-        la	$ra, verse
+	lui $ra, verse[31:16]
+nop
+nop
+	ori $ra,$ra, verse[15:0]
         j	mark_visited
         verse:
 
@@ -225,7 +258,10 @@ nop
 nop
         lw      $5,48($fp)
         move    $4,$2
-        la 	$ra, joyous
+	lui $ra, joyous[31:16]
+nop
+nop
+	ori $ra,$ra, joyous[15:0]
         j	iterate_edges
         joyous:
 
@@ -233,7 +269,10 @@ nop
 nop
 nop
         move    $4,$2
-        la	$ra, whispering
+	lui $ra, whispering[31:16]
+nop
+nop
+	ori $ra,$ra, whispering[15:0]
         j     	next_edge
         whispering:
 
@@ -297,7 +336,10 @@ nop
         lw      $2,4($2)
         move    $5,$2
         move    $4,$3
-        la	$ra,induce
+	lui $ra, induce[31:16]
+nop
+nop
+	ori $ra,$ra, induce[15:0]
         j       has_edge
         induce:
         beq     $2,$0,quarter
@@ -369,7 +411,10 @@ nop
 nop
         sw      $4,32($fp)
         sw      $5,36($fp)
-        la      $2,adjacencymatrix
+	lui $2, adjacencymatrix[31:16]
+nop
+nop
+	ori $2,$2, adjacencymatrix[15:0]
         lw      $3,32($fp)
 nop
 nop
@@ -488,7 +533,10 @@ nop
         j	example
         pat:
 
-       	la	$2, visited
+	lui $2, visited[31:16]
+nop
+nop
+	ori $2,$2, visited[15:0]
 nop
 nop
         sw      $2,16($fp)
@@ -562,7 +610,10 @@ nop
         j     	justify
         representitive:
 
-        la	$2,visited
+	lui $2, visited[31:16]
+nop
+nop
+	ori $2,$2, visited[15:0]
 nop
 nop
         lw      $2,0($2)
