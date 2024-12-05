@@ -1,0 +1,282 @@
+m255
+K4
+z2
+!s11e vcom 2024.2 2024.05, May 20 2024
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 d/home/willroep/cpre381/MipsPipe/proj
+Emem
+Z1 w1730309534
+Z2 DPx4 ieee 11 numeric_std 0 22 aU^R8eGcicLcUFIaBQSL>3
+Z3 DPx3 std 6 textio 0 22 zE1`LPoLg^DX3Oz^4Fj1K3
+Z4 DPx4 ieee 14 std_logic_1164 0 22 cVAk:aDinOX8^VGI1ekP<3
+!i122 2
+R0
+Z5 8/home/willroep/cpre381/MipsPipe/proj/src/TopLevel/mem.vhd
+Z6 F/home/willroep/cpre381/MipsPipe/proj/src/TopLevel/mem.vhd
+l0
+L8 1
+Vl8<PCiN;cU;BN3M[A<;IE3
+!s100 fRlcaiTJZJ1H;nZh;8=LI3
+Z7 OL;C;2024.2;79
+32
+Z8 !s110 1732223615
+!i10b 1
+Z9 !s108 1732223615.000000
+Z10 !s90 -reportprogress|300|-work|work|/home/willroep/cpre381/MipsPipe/proj/src/TopLevel/mem.vhd|
+Z11 !s107 /home/willroep/cpre381/MipsPipe/proj/src/TopLevel/mem.vhd|
+!i113 0
+Z12 o-work work
+Z13 tExplicit 1 CvgOpt 0
+Artl
+R2
+R3
+R4
+DEx4 work 3 mem 0 22 l8<PCiN;cU;BN3M[A<;IE3
+!i122 2
+l37
+L27 24
+V`6^NbPhKNmSBg:`:Un8;g3
+!s100 OI8_3><BhDkT3l3n8`OXd3
+R7
+32
+R8
+!i10b 1
+R9
+R10
+R11
+!i113 0
+R12
+R13
+Emips_processor
+Z14 w1732125709
+Z15 DPx4 work 10 mips_types 0 22 dfZC`LzQC0C4=ELh:I6z82
+R3
+R4
+!i122 8
+R0
+8/home/willroep/cpre381/MipsPipe/proj/src/TopLevel/MIPS_Processor.vhd
+F/home/willroep/cpre381/MipsPipe/proj/src/TopLevel/MIPS_Processor.vhd
+l0
+L24 1
+VzjEiSfAU8gIzV4cOOHfce1
+!s100 <4R`NPn@]CLX?i[IX0fLT0
+R7
+32
+Z16 !s110 1732223620
+!i10b 1
+!s108 1732223620.000000
+!s90 -reportprogress|300|-work|work|/home/willroep/cpre381/MipsPipe/proj/src/TopLevel/MIPS_Processor.vhd|
+!s107 /home/willroep/cpre381/MipsPipe/proj/src/TopLevel/MIPS_Processor.vhd|
+!i113 0
+R12
+R13
+Pmips_types
+R3
+R4
+!i122 0
+R1
+R0
+Z17 8/home/willroep/cpre381/MipsPipe/proj/src/MIPS_types.vhd
+Z18 F/home/willroep/cpre381/MipsPipe/proj/src/MIPS_types.vhd
+l0
+L15 13
+VdfZC`LzQC0C4=ELh:I6z82
+!s100 9LKPn?UhVC15^8Xc1`G4g2
+R7
+32
+Z19 !s110 1732223608
+!i10b 1
+Z20 !s108 1732223608.000000
+Z21 !s90 -reportprogress|300|-work|work|/home/willroep/cpre381/MipsPipe/proj/src/MIPS_types.vhd|
+Z22 !s107 /home/willroep/cpre381/MipsPipe/proj/src/MIPS_types.vhd|
+!i113 0
+R12
+R13
+Bbody
+R15
+R3
+R4
+!i122 0
+l0
+L29 3
+V2`Z_aVz@P3D:X9>U<H7Wo2
+!s100 ZNa@oSJaSGzJZZUQAmX1U2
+R7
+32
+R19
+!i10b 1
+R20
+R21
+R22
+!i113 0
+R12
+R13
+Ereg_ex
+R14
+R3
+R4
+!i122 4
+R0
+Z23 8/home/willroep/cpre381/MipsPipe/proj/src/TopLevel/Reg_EX.vhd
+Z24 F/home/willroep/cpre381/MipsPipe/proj/src/TopLevel/Reg_EX.vhd
+l0
+Z25 L20 1
+V4<Ugji=DLZi4R>43J9lT73
+!s100 3<MUH7U_=H=fXea>=Oz>g2
+R7
+32
+Z26 !s110 1732223617
+!i10b 1
+Z27 !s108 1732223617.000000
+Z28 !s90 -reportprogress|300|-work|work|/home/willroep/cpre381/MipsPipe/proj/src/TopLevel/Reg_EX.vhd|
+Z29 !s107 /home/willroep/cpre381/MipsPipe/proj/src/TopLevel/Reg_EX.vhd|
+!i113 0
+R12
+R13
+Astructural
+R3
+R4
+DEx4 work 6 reg_ex 0 22 4<Ugji=DLZi4R>43J9lT73
+!i122 4
+l50
+L40 60
+VmP3Jb>JiJfUWY0IdiN;a72
+!s100 TGC?1O2cYOo29FLZ^UZLB2
+R7
+32
+R26
+!i10b 1
+R27
+R28
+R29
+!i113 0
+R12
+R13
+Ereg_id
+R14
+R3
+R4
+!i122 6
+R0
+Z30 8/home/willroep/cpre381/MipsPipe/proj/src/TopLevel/Reg_ID.vhd
+Z31 F/home/willroep/cpre381/MipsPipe/proj/src/TopLevel/Reg_ID.vhd
+l0
+Z32 L19 1
+V8NiJZVT3C4Zi7;S_T92_^0
+!s100 3?;n[=iP8@a=d?oM@iRjE2
+R7
+32
+Z33 !s110 1732223619
+!i10b 1
+Z34 !s108 1732223619.000000
+Z35 !s90 -reportprogress|300|-work|work|/home/willroep/cpre381/MipsPipe/proj/src/TopLevel/Reg_ID.vhd|
+Z36 !s107 /home/willroep/cpre381/MipsPipe/proj/src/TopLevel/Reg_ID.vhd|
+!i113 0
+R12
+R13
+Astructural
+R3
+R4
+DEx4 work 6 reg_id 0 22 8NiJZVT3C4Zi7;S_T92_^0
+!i122 6
+l62
+L52 96
+V>WCX>o[08m8D4Y9EJlWk62
+!s100 05@Hn_G4@LPV8AFfJOV2e2
+R7
+32
+R33
+!i10b 1
+R34
+R35
+R36
+!i113 0
+R12
+R13
+Ereg_if
+R14
+R3
+R4
+!i122 5
+R0
+Z37 8/home/willroep/cpre381/MipsPipe/proj/src/TopLevel/Reg_IF.vhd
+Z38 F/home/willroep/cpre381/MipsPipe/proj/src/TopLevel/Reg_IF.vhd
+l0
+R32
+Vz=O2T5R9=VMg7fW`gBj^W2
+!s100 c0OBYTSb_6XOaTNX0f<iG3
+R7
+32
+Z39 !s110 1732223618
+!i10b 1
+Z40 !s108 1732223618.000000
+Z41 !s90 -reportprogress|300|-work|work|/home/willroep/cpre381/MipsPipe/proj/src/TopLevel/Reg_IF.vhd|
+Z42 !s107 /home/willroep/cpre381/MipsPipe/proj/src/TopLevel/Reg_IF.vhd|
+!i113 0
+R12
+R13
+Astructural
+R3
+R4
+DEx4 work 6 reg_if 0 22 z=O2T5R9=VMg7fW`gBj^W2
+!i122 5
+l41
+L31 31
+Va[ZmU0M1Cd^P9KU[`NClN0
+!s100 H9XW`zk3GgWzK4N<UPX9C1
+R7
+32
+R39
+!i10b 1
+R40
+R41
+R42
+!i113 0
+R12
+R13
+Ereg_mem
+R14
+R3
+R4
+!i122 7
+R0
+Z43 8/home/willroep/cpre381/MipsPipe/proj/src/TopLevel/Reg_MEM.vhd
+Z44 F/home/willroep/cpre381/MipsPipe/proj/src/TopLevel/Reg_MEM.vhd
+l0
+R25
+VU:hdh;Z0E9@9E@SjZzXeO2
+!s100 46[Oi16YHiI=hbH87:S@@2
+R7
+32
+R16
+!i10b 1
+R34
+Z45 !s90 -reportprogress|300|-work|work|/home/willroep/cpre381/MipsPipe/proj/src/TopLevel/Reg_MEM.vhd|
+Z46 !s107 /home/willroep/cpre381/MipsPipe/proj/src/TopLevel/Reg_MEM.vhd|
+!i113 0
+R12
+R13
+Astructural
+R3
+R4
+DEx4 work 7 reg_mem 0 22 U:hdh;Z0E9@9E@SjZzXeO2
+!i122 7
+l48
+L38 50
+VJ3eFC[]5c0=DCCM6[LP592
+!s100 5;LCDZTjHja]KfD2]Tk<<0
+R7
+32
+R16
+!i10b 1
+R34
+R45
+R46
+!i113 0
+R12
+R13
